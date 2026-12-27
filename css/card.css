@@ -1,0 +1,34 @@
+:root { --paper: #f0dfe1; --ink: #3a0713; --lip: #b80f2a; }
+.card {
+  container-type: inline-size; position: relative; width: var(--cw); aspect-ratio: 100 / 146;
+  background: var(--grain, none), linear-gradient(160deg, #f6e8e9, #ead5d9 75%); color: var(--ink);
+  font-family: 'Golos Text', system-ui, sans-serif; border-radius: 3px; overflow: hidden;
+}
+.card > * { margin-inline: 6.4cqw; z-index: 1; }
+.card header, .card footer { position: absolute; inset-inline: 0; display: flex; justify-content: space-between; gap: 4cqw; font-size: 4.1cqw; line-height: 1.25; font-weight: 500; }
+.card header { top: 6cqw; }
+.card footer { bottom: 6cqw; align-items: end; }
+.card .num { white-space: nowrap; }
+.card .master { text-align: right; }
+.card h2 {
+  position: relative; margin-top: 13.6cqw; margin-bottom: 0;
+  font: 500 22.8cqw/.86 'Noto Serif Display', 'Times New Roman', serif; font-stretch: 62.5%; letter-spacing: -.028em;
+}
+.card h2 span { display: block; position: relative; width: max-content; }
+.card h2 .on { color: #fbeef0; margin-left: 16cqw; }
+.card .smear { position: absolute; left: 4cqw; top: 15.4cqw; width: 82cqw; height: 27.4cqw; transform: rotate(-2.4deg); }
+.card .what { position: relative; margin-top: 5.4cqw; margin-bottom: 0; font-size: 5cqw; line-height: 1.2; font-weight: 500; }
+.card .hand { position: absolute; inset-inline: 0; bottom: 15cqw; }
+.card .row { display: flex; align-items: baseline; gap: 3cqw; border-bottom: 1px solid #3a071340; padding-bottom: 1cqw; margin-top: 1.6cqw; }
+.card .row b { flex: 0 0 17cqw; font-size: 4.1cqw; font-weight: 500; }
+.card .row span, .card .msg { font-family: 'Bad Script', cursive; color: var(--lip); -webkit-text-stroke: .022em var(--lip); }
+.card .row span { flex: 1; min-width: 0; line-height: 1.12; white-space: nowrap; }
+.card .to { font-size: calc(11.5cqw * var(--fit, 1)); }
+.card .from { font-size: 7cqw; }
+.card .msg { margin: 2.4cqw 0 0; font-size: 5cqw; line-height: 1.22; overflow-wrap: anywhere; }
+.card .sheen {
+  position: absolute; inset: 0; margin: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(112deg, #fff0 38%, #fff8 49%, #fff0 60%); background-size: 260% 100%;
+  background-position: var(--gx, 100%) 0; opacity: .75;
+}
+.card [hidden] { display: none; }
