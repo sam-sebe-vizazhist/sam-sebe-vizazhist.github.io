@@ -1,31 +1,23 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
-body { background: #17111a; color: #f0dfe1; font: 16px/1.45 'Golos Text', system-ui, sans-serif; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
-#glass { position: fixed; inset: 0; width: 100%; height: 100lvh; display: block; touch-action: none; cursor: grab; opacity: 0; transition: opacity .9s; }
-.ready #glass { opacity: 1; }
-.no-gl #glass { display: none; }
-.no-gl body { background: linear-gradient(#1d1720, #2b1213); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.skip { position: fixed; z-index: 5; left: 16px; top: 16px; transform: translateY(-200%); }
-.skip:focus-visible { transform: none; }
-button, .btn {
-  font: 500 16px/1.2 'Golos Text', system-ui, sans-serif; min-height: 48px; padding: 13px 22px; border: 0; border-radius: 3px;
-  background: #f0dfe1; color: #3a0713; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
-}
-button.quiet { background: none; color: #f0dfe1; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #f0dfe180; }
-:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body { background: #0b0407; color: #f6e4dc; font: 17px/1.4 'Playfair', 'Times New Roman', serif; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+#sky { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+#card { position: fixed; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; width: var(--cw); aspect-ratio: 100 / 148; left: var(--cl); top: var(--ct); }
+#card:focus { outline: none; }
+#card:focus-visible { outline: 2px solid #f0bfa4; outline-offset: 8px; }
+#back { position: fixed; left: var(--cl); top: var(--ct); backface-visibility: hidden; -webkit-backface-visibility: hidden; visibility: hidden; pointer-events: none; will-change: transform; }
+#back.on { visibility: visible; }
+#back.live a { pointer-events: auto; }
+#hint { position: fixed; left: 0; right: 0; top: calc(var(--ct) + var(--cw) * 1.48 + var(--gap)); margin: 0; text-align: center; opacity: 0; transition: opacity .8s; pointer-events: none; text-shadow: 0 0 10px #0b0407, 0 0 4px #0b0407; }
+#hint.on { opacity: 1; }
 
-#stage {
-  --cw: min(86vw, calc((100svh - 150px) / 1.46), 430px);
-  position: fixed; inset: 0 0 auto; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  pointer-events: none; visibility: hidden; perspective: 1100px;
-}
-#stage.on { visibility: visible; }
-#card { pointer-events: auto; touch-action: none; cursor: pointer; will-change: transform; box-shadow: 0 1px 0 #fff6 inset, 0 2px 5px #0007, 0 22px 44px -8px #000b; user-select: none; -webkit-user-select: none; }
-#tip { position: absolute; left: 0; right: 0; bottom: calc(var(--peek) + 26px); text-align: center; font-size: 17px; opacity: 0; transition: opacity .5s; text-shadow: 0 1px 8px #000; }
-.gift #tip { opacity: 1; transition-delay: .9s; }
-#actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; min-height: 48px; opacity: 0; transition: opacity .5s; }
-.open #actions { opacity: 1; pointer-events: auto; transition-delay: .35s; }
-#stage:not(.open) #actions { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* если телефон не умеет рисовать сцену, показываем открытку картинкой и так же переворачиваем */
+.flat body { background: radial-gradient(circle at 50% 30%, #3a0d1b, #0b0407 75%); }
+.flat #sky { display: none; }
+.flat #card { background: url(../assets/front.jpg) center / cover; box-shadow: 0 20px 50px #000a; transition: transform .7s; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: perspective(1200px) rotateY(0); }
+.flat #back { background: var(--paper); box-shadow: 0 20px 50px #000a; visibility: visible; transition: transform .7s; transform: perspective(1200px) rotateY(-180deg); }
+.flat.turned #card { transform: perspective(1200px) rotateY(180deg); }
+.flat.turned #back { transform: perspective(1200px) rotateY(0); }
+@media (prefers-reduced-motion: reduce) { .flat #card, .flat #back, #hint { transition: none; } }

@@ -4,7 +4,7 @@ import { encode, fromUrl as fromLong } from './code.js';
 
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const SHIFT = '\u0001';
-const LETTERS = `\n${SHIFT} абвгдеёжзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі-.,!?'()0123456789`;
+const LETTERS = `\n${SHIFT} абвгдеёжзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі-.,!?'()0123456789+`;
 const DAY0 = Date.UTC(2026, 11, 1), DAY = 864e5;
 
 // заглавная буква в начале поля и в каждой части имени подразумевается, SHIFT меняет регистр
@@ -21,7 +21,7 @@ function pack(d) {
   }
   let v = 1n;
   const put = (c) => { const i = LETTERS.indexOf(c); if (i < 0) return false; v = (v << 6n) | BigInt(i); return true; };
-  const fields = [d.to, d.from, d.msg];
+  const fields = [d.to, d.from, d.msg, d.what];
   while (fields.length && !fields.at(-1)) fields.pop();
   for (const [f, text] of fields.entries()) {
     if (f && !put('\n')) return null;
@@ -59,12 +59,12 @@ function unpack(s) {
     const f = fields.length - 1, out = bigHere(f, prev) !== flip ? c.toUpperCase() : c;
     fields[f] += out; prev = out; flip = false;
   }
-  const [to = '', from = '', msg = ''] = fields;
-  return { to, from, num: num ? String(num).padStart(3, '0') : '', until: day ? new Date(DAY0 + (day - 1) * DAY).toISOString().slice(0, 10) : '', msg };
+  const [to = '', from = '', msg = '', what = ''] = fields;
+  return { to, from, num: num ? String(num).padStart(3, '0') : '', until: day ? new Date(DAY0 + (day - 1) * DAY).toISOString().slice(0, 10) : '', msg, what };
 }
 
 export function toQuery(raw) {
-  const d = Object.fromEntries(['to', 'from', 'num', 'until', 'msg'].map((k) => [k, (raw[k] || '').replaceAll('\n', ' ').trim()]));
+  const d = Object.fromEntries(['to', 'from', 'num', 'until', 'msg', 'what'].map((k) => [k, (raw[k] || '').replaceAll('\n', ' ').trim()]));
   const s = pack(d), back = s && unpack(s);
   return back && Object.keys(d).every((k) => back[k] === d[k]) ? `?${s}` : `?c=${encode(d)}`;
 }

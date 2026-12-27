@@ -5,21 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Новый сертификат</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#3a0713">
+<meta name="theme-color" content="#3a0b19">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Golos+Text:wght@400;500&family=Noto+Serif+Display:wdth,wght@62.5,500&display=swap">
-<link rel="stylesheet" href="../css/card.css">
-<link rel="stylesheet" href="create.css">
+<link rel="stylesheet" href="../css/fonts.css?v=3">
+<link rel="stylesheet" href="../css/card.css?v=3">
+<link rel="stylesheet" href="create.css?v=3">
 </head>
 <body>
 <main>
   <section class="make">
-    <article class="card" id="card"></article>
+    <article class="back" id="card"></article>
     <div class="side">
       <h1>Новый сертификат</h1>
-      <p>Заполните поля прямо на карточке и отправьте ссылку.</p>
+      <p>Заполните поля прямо на открытке и отправьте ссылку. Пустые строки в неё не попадут. Вместо услуги можно вписать сумму, например 20000.</p>
       <div class="acts">
         <button id="send">Отправить в WhatsApp</button>
         <button id="copy" class="line">Скопировать ссылку</button>
@@ -31,11 +29,11 @@
   </section>
   <section class="log" id="log" hidden>
     <h2>Выданные сертификаты</h2>
-    <p>Список хранится только в этом браузере. Сверяйте по нему номер, когда человек придёт на урок.</p>
+    <p>Список хранится только в этом браузере. Сверяйте по нему номер, когда человек придёт.</p>
     <ul id="list"></ul>
     <button id="export" class="text">Скопировать весь список</button>
   </section>
 </main>
-<script type="module" src="create.js?v=2"></script>
+<script type="module" src="create.js?v=3"></script>
 </body>
 </html>
