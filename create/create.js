@@ -1,5 +1,6 @@
 import cfg from '../js/config.js';
-import { encode, longDate } from '../js/code.js';
+import { longDate } from '../js/code.js';
+import { toQuery } from '../js/link.js';
 import { mountCard } from '../js/card.js';
 
 const $ = (id) => document.getElementById(id);
@@ -40,7 +41,7 @@ function fill(d) {
   shown.textContent = longDate(f.until.value) || 'выберите дату';
 }
 const read = () => Object.fromEntries(Object.entries(f).map(([k, el]) => [k, el.value.trim()]));
-const link = (d) => `${new URL('../', location.href).href}?c=${encode(d)}`;
+const link = (d) => `${new URL('../', location.href).href}${toQuery(d)}`;
 const say = (t) => { $('status').textContent = t; };
 
 function commit() {

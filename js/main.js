@@ -1,5 +1,5 @@
 import cfg from './config.js';
-import { fromUrl } from './code.js';
+import { fromUrl } from './link.js';
 import { mountCard, fillCard } from './card.js';
 import { Scene } from './scene.js';
 
