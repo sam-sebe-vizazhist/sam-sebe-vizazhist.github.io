@@ -1,6 +1,6 @@
 // Рисунок фольги на лицевой стороне: рамка и поздравление. Белое = золото.
-import { CH } from './shaders.js';
-import cfg from './config.js';
+import { CH } from './shaders.js?v=4';
+import cfg from './config.js?v=4';
 export const SCRIPT = '"Great Vibes"', PRINT = '"Playfair"';
 
 function spaced(g, text, cx, y, gap) {

@@ -1,7 +1,7 @@
 // Сцена на WebGL2: ночь, салют, открытка с бантом, ёлочка, свечение.
-import * as S from './shaders.js';
-import { Fire } from './fire.js';
-import { treePath, starPath } from './tree.js';
+import * as S from './shaders.js?v=4';
+import { Fire } from './fire.js?v=4';
+import { treePath, starPath } from './tree.js?v=4';
 
 const { CAM, CH, THICK, LIGHTS } = S;
 export const BOW_Y = 0.05, STAR = [0, -0.185];

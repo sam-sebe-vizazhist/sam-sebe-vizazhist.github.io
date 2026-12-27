@@ -1,7 +1,7 @@
-import cfg from '../js/config.js';
-import { longDate } from '../js/code.js';
-import { toQuery } from '../js/link.js';
-import { mountCard, readWhat, fitCard } from '../js/card.js';
+import cfg from '../js/config.js?v=4';
+import { longDate } from '../js/code.js?v=4';
+import { toQuery } from '../js/link.js?v=4';
+import { mountCard, readWhat, fitCard } from '../js/card.js?v=4';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'sam-sebe-vizazhist';
