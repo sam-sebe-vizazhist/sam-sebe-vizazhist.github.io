@@ -1,7 +1,7 @@
 // Сцена на WebGL2: ночь, салют, открытка с бантом, ёлочка, свечение.
-import * as S from './shaders.js?v=4';
-import { Fire } from './fire.js?v=4';
-import { treePath, starPath } from './tree.js?v=4';
+import * as S from './shaders.js?v=5';
+import { Fire } from './fire.js?v=5';
+import { treePath, starPath } from './tree.js?v=5';
 
 const { CAM, CH, THICK, LIGHTS } = S;
 export const BOW_Y = 0.05, STAR = [0, -0.185];
@@ -35,13 +35,12 @@ export class Stage {
     this.pose = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
     this.M = new Float32Array(16);
     this.fire = new Fire(this);
-    this.ink = null; this.shade = null; this.bow = null;
+    this.ink = null; this.bow = null;
   }
 
   async load(base) {
     const img = (name) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(name)); i.src = new URL(`../assets/${name}`, base).href; });
-    const [bow, shade] = await Promise.all([img('bow.webp'), img('shade.png')]);
-    this.shade = this.texture(shade, true); this.bow = this.texture(bow, false, true);
+    this.bow = this.texture(await img('ribbon.webp'), false, true);
   }
   setInk(canvas) { if (this.ink) this.gl.deleteTexture(this.ink); this.ink = this.texture(canvas, false); }
 
@@ -174,11 +173,11 @@ export class Stage {
     this.fire.drawBursts();
     if (this.ink && this.bow) {
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND);
-      gl.enable(gl.CULL_FACE); u = this.use(this.p.card); this.bind(0, this.ink, u.tInk); this.bind(1, this.shade, u.tShade); this.bind(2, this.bow, u.tBow); gl.uniform2f(u.uTilt, ...this.tilt); gl.bindVertexArray(this.card); gl.drawArrays(gl.TRIANGLES, 0, 36); gl.disable(gl.CULL_FACE);
+      gl.enable(gl.CULL_FACE); u = this.use(this.p.card); this.bind(0, this.ink, u.tInk); this.bind(1, this.bow, u.tBow); gl.uniform2f(u.uTilt, ...this.tilt); gl.bindVertexArray(this.card); gl.drawArrays(gl.TRIANGLES, 0, 36); gl.disable(gl.CULL_FACE);
       const facing = this.M[10] > -0.05;
       if (facing) {
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-        u = this.use(this.p.line); this.bind(1, this.shade, u.tShade); gl.uniform1f(u.uW, 0.0085); gl.uniform2f(u.uC, ...STAR);
+        u = this.use(this.p.line); gl.uniform1f(u.uW, 0.0085); gl.uniform2f(u.uC, ...STAR);
         const go = (g, lit, gain) => { gl.uniform1f(u.uLit, lit); gl.uniform1f(u.uGain, gain); gl.bindVertexArray(g.v); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); };
         go(this.tree, this.lit * 1.004, 1); go(this.star, this.starLit > 0 ? 9 : -1, this.starLit); go(this.rays, this.starLit > 0.5 ? 9 : -1, Math.max(0, this.starLit * 2 - 1) * 0.8);
       }

@@ -105,44 +105,44 @@ export const cardVS = `${HEAD}${PROJ}
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; out vec3 w; out vec3 n; out vec3 l; out vec3 ln;
 void main(){ l=aP; ln=aN; vec4 q=uM*vec4(aP,1); w=q.xyz; n=mat3(uM)*aN; gl_Position=proj(w); }`;
 export const cardFS = `${HEAD}${NOISE}${LIGHT}
-in vec3 w,n,l,ln; out vec4 o; uniform sampler2D tInk,tShade,tBow; uniform vec2 uTilt; uniform mat4 uM; uniform float uBowY,uT;
+const vec3 INK=vec3(.40,.47,.53); // чтобы краска ленты в свете сцены выглядела как на рисунке
+in vec3 w,n,l,ln; out vec4 o; uniform sampler2D tInk,tBow; uniform vec2 uTilt; uniform mat4 uM; uniform float uBowY,uT;
 float paper(vec2 p){ return vn(p*210.)*.5+vn(p*vec2(95.,420.))*.28+vn(p*vec2(400.,120.))*.22; }
+// плотная хлопковая бумага: рубчик, прерванный неровностями
+float felt(vec2 p){ p.x+=(vn(p*vec2(30.,46.))-.5)*.006; float r=.5+.5*sin(p.x*430.+vn(p*vec2(40.,70.))*3.2); return r*(.16+.40*vn(p*vec2(70.,85.)+3.))+vn(p*vec2(105.,90.)+9.)*.62+vn(p*240.)*.16; }
 void main(){
   vec3 N=normalize(n), V=normalize(vec3(0,0,CAM)-w); mat3 R=mat3(uM);
   bool front=ln.z>.5, back=ln.z<-.5; vec2 p=l.xy; vec2 u=vec2(p.x+.5,.5-p.y/${CH.toFixed(2)});
   float px=length(fwidth(p)), det=1.-smoothstep(.0016,.0045,px), e=.0016;
   float h=paper(p); vec2 g=vec2(paper(p+vec2(e,0))-h,paper(p+vec2(0,e))-h)*det;
-  float foil=0., ao=1., ky=1.; vec2 bev=vec2(0);
-  vec3 alb=vec3(.066,.0092,.0190); vec4 bow=vec4(0);
+  float foil=0.; vec2 bev=vec2(0); vec3 key=KEYC;
+  vec3 alb=vec3(.066,.0092,.0190);
   if(front){
     foil=texture(tInk,u).r; float d=.0016;
     bev=vec2(textureLod(tInk,u+vec2(d,0),1.).r-textureLod(tInk,u-vec2(d,0),1.).r,-(textureLod(tInk,u+vec2(0,d/1.48),1.).r-textureLod(tInk,u-vec2(0,d/1.48),1.).r));
-    vec2 s=vec2((p.x+.38)/.76,(p.y-uBowY+.42)/.70);
-    if(s==clamp(s,0.,1.)){ vec2 t=texture(tShade,s).rg; float ed=smoothstep(0.,.06,min(min(s.x,1.-s.x),min(s.y,1.-s.y))); ao=mix(1.,t.r,ed); ky=mix(1.,t.g,ed); }
-    vec2 bu=vec2(u.x,(uBowY-.09+.26-p.y)/.52); if(bu.y==clamp(bu.y,0.,1.)) bow=texture(tBow,bu);
-  } else if(back){ alb=vec3(.86,.775,.700); g*=1.25; } else alb=vec3(.42,.30,.27);
-  vec3 Np=normalize(N-R*vec3(g*(back?.30:.22)*vec2(back?-1.:1.,1.),0));
+    // лента нарисована: ложится на открытку как печать, без объёма и бликов
+    vec2 bu=vec2(u.x,(uBowY+.17-p.y)/.52); vec4 bow=texture(tBow,bu); bow*=step(0.,bu.y)*step(bu.y,1.);
+    if(bow.a>.002){ vec3 c=pow(bow.rgb/bow.a,vec3(2.2)); alb=mix(alb,-log(1.-min(c,.96))*INK,bow.a); foil*=1.-bow.a; g*=1.-.8*bow.a; }
+  } else if(back){ alb=vec3(.93,.865,.750); key=vec3(1.,.935,.835); float e2=.0026,k=felt(p); g=vec2(felt(p+vec2(e2,0))-k,felt(p+vec2(0,e2))-k)*(1.-smoothstep(.004,.010,px))*1.85; } else alb=vec3(.42,.30,.27);
+  vec3 Np=normalize(N-R*vec3(g*(back?.34:.22)*vec2(back?-1.:1.,1.),0));
   vec3 Nf=normalize(N+R*vec3(-bev*.55+(vec2(vn(p*34.),vn(p*34.+9.))-.5)*.030+(vec2(vn(p*420.),vn(p*420.+5.))-.5)*.05*det,0));
   float nv=max(dot(N,V),.02);
-  float kd=max(dot(Np,KEY),0.)*ky;
+  float kd=max(dot(Np,KEY),0.);
+  if(back){ // косые полосы тёплого света, плывут при наклоне
+    float q=p.y+p.x*.46+uTilt.y*.9-uTilt.x*.5, b=smoothstep(-.40,-.22,q)*smoothstep(.12,-.06,q)+smoothstep(.34,.50,q)*.8; kd*=.84+.34*b; }
   vec3 amb=mix(vec3(.080,.060,.070),vec3(.19,.16,.17),Np.y*.5+.5);
-  vec3 col=alb*(KEYC*kd*(back?.62:.95)+amb*mix(vec3(ao*ao),vec3(1),.12)*1.5);
+  vec3 col=alb*(key*kd*(back?.74:.95)+(back?amb.ggg:amb)*1.5);
   // лёгкий блеск гладкой бумаги
   vec3 Rp=reflect(-V,Np); float fr=.035+.5*pow(1.-nv,5.);
-  col+=studio(Rp,.62)*fr*(back?.35:.16)*mix(.3,1.,ky);
+  col+=studio(Rp,.62)*fr*(back?.12:.16);
   vec3 F0=vec3(.93,.56,.42), Rf=reflect(-V,Nf); float swp=dot(p,normalize(vec2(1.,-.55)))-uGlint;
-  vec3 fc=F0*(studio(Rf,.16)*1.25+.20+exp(-swp*swp*60.)*2.6)*mix(.35,1.,ky);
+  vec3 fc=F0*(studio(Rf,.16)*1.25+.20+exp(-swp*swp*60.)*2.6);
   for(int i=0;i<NL;i++){ vec3 I=uLC[i]; if(I.x+I.y+I.z<.0005) continue;
     vec3 L=uLP[i].xyz-w; float d2=dot(L,L); L/=sqrt(d2); float at=1./(d2+uLP[i].w), wrap=back&&uLP[i].w<.03?0.:1.;
-    float nl=max(dot(Np,L),0.); col+=alb*(back?1.:1.25)*I*at*nl*mix(1.,ao,.6)*wrap;
+    float nl=max(dot(Np,L),0.); col+=alb*(back?1.:1.25)*I*at*nl*wrap;
     vec3 H=normalize(L+V); float nh=max(dot(Nf,H),0.); fc+=F0*I*at*wrap*(pow(nh,90.)*2.6+pow(nh,14.)*.30);
     col+=I*at*wrap*pow(max(dot(Np,H),0.),22.)*.035; }
   col=mix(col,fc,foil);
-  if(bow.a>.002){ // шёлковая лента: готовый рисунок, который отзывается на свет сцены
-    vec3 c=pow(bow.rgb/bow.a,vec3(2.2)); c=-log(1.-min(c,.96))/1.18; float lum=dot(c,vec3(.5,.35,.15));
-    float sw=dot(p-vec2(0,uBowY),vec2(1.6,-.9))+uTilt.y*7.-uTilt.x*5., sheen=.86+.42*exp(-sw*sw*3.2)+.9*exp(-swp*swp*40.);
-    vec3 add=vec3(0); for(int i=0;i<NL;i++){ vec3 L=uLP[i].xyz-w; float d2=dot(L,L); add+=uLC[i]/(d2+uLP[i].w)*max(dot(N,L)/sqrt(d2),0.); }
-    c=mix(c,vec3(lum)*vec3(1.25,.72,.80),.16)*sheen*.80+(c*.9+lum*vec3(1.,.45,.42)*.8)*min(add,vec3(1.6))*.55; col=mix(col,c,bow.a); }
   o=vec4(col,1);
 }`;
 
@@ -151,11 +151,11 @@ export const lineVS = `${HEAD}${PROJ}
 layout(location=0) in vec4 aP; layout(location=1) in vec2 aN; uniform vec2 uC; uniform float uW; out vec2 v; out vec3 w; out vec3 n; out vec2 lp;
 void main(){ v=vec2(aP.z,aP.w); vec2 p=aP.xy+uC+aN*aP.w*uW; lp=p; vec4 q=uM*vec4(p,${(THICK / 2 + 0.0006).toFixed(5)},1); w=q.xyz; n=mat3(uM)*vec3(0,0,1); gl_Position=proj(w); gl_Position.z-=.0004*gl_Position.w; }`;
 export const lineFS = `${HEAD}${NOISE}${LIGHT}
-in vec2 v,lp; in vec3 w,n; out vec4 o; uniform float uLit,uT,uGain; uniform float uW; uniform sampler2D tShade; uniform float uBowY;
+in vec2 v,lp; in vec3 w,n; out vec4 o; uniform float uLit,uT,uGain; uniform float uW;
 void main(){
   float d=abs(v.y)*uW, px=fwidth(v.y)*uW, hw=.00165; float core=1.-smoothstep(hw-px*.7,hw+px*.7,d);
-  vec3 N=normalize(n),V=normalize(vec3(0,0,CAM)-w); vec3 R=reflect(-V,N); vec2 s=vec2((lp.x+.38)/.76,(lp.y-uBowY+.42)/.70); float ky=texture(tShade,s).g;
-  vec3 foil=vec3(.93,.56,.42)*(studio(R,.3)*.7+.12+exp(-pow(dot(lp,normalize(vec2(1.,-.55)))-uGlint,2.)*60.)*2.)*mix(.35,1.,ky);
+  vec3 N=normalize(n),V=normalize(vec3(0,0,CAM)-w); vec3 R=reflect(-V,N);
+  vec3 foil=vec3(.93,.56,.42)*(studio(R,.3)*.7+.12+exp(-pow(dot(lp,normalize(vec2(1.,-.55)))-uGlint,2.)*60.)*2.);
   float on=smoothstep(0.,.004,uLit-v.x), since=max(uLit-v.x,0.);
   float hot=exp(-since*26.), flow=.80+.20*sin(v.x*92.-uT*2.6)+.16*(vn(vec2(v.x*60.-uT*.9,3.))-.5);
   vec3 em=mix(vec3(1.,.37,.115)*3.6*flow,vec3(1.,.74,.44)*11.,hot)*on*uGain;

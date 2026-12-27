@@ -1,9 +1,9 @@
-import cfg from './config.js?v=4';
-import { fromUrl } from './link.js?v=4';
-import { mountCard, fillCard, fitCard } from './card.js?v=4';
-import { Stage, treePoint, STAR } from './stage.js?v=4';
-import { paintFront } from './front.js?v=4';
-import { CH, THICK } from './shaders.js?v=4';
+import cfg from './config.js?v=5';
+import { fromUrl } from './link.js?v=5';
+import { mountCard, fillCard, fitCard } from './card.js?v=5';
+import { Stage, treePoint, STAR } from './stage.js?v=5';
+import { paintFront } from './front.js?v=5';
+import { CH, THICK } from './shaders.js?v=5';
 
 const $ = (id) => document.getElementById(id), root = document.documentElement;
 const data = fromUrl(location.search), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,6 +19,9 @@ function layout() {
   cw = Math.round(Math.min(W * 0.82, (H - room) / CH, 440));
   const left = Math.round((W - cw) / 2), top = Math.round((H - cw * CH) / 2 - Math.min(14, H * 0.015));
   for (const [k, v] of Object.entries({ cw, cl: left, ct: top, gap: Math.max(8, (H - top - cw * CH) * 0.24) })) root.style.setProperty(`--${k}`, `${v}px`);
+  // кисточка ложится тем ниже, чем меньше места над открыткой
+  const lay = 59.8 - Math.asin(Math.min(1, Math.max(0.3, (top / cw * 100 + 4.6) / 50.1))) * 57.3;
+  root.style.setProperty('--lay', `${Math.min(30, Math.max(0, lay)).toFixed(1)}deg`);
   fitCard(back);
   if (!stage) return;
   const full = Math.max(H, sky.clientHeight), under = full - H; // небо продолжается под панелью браузера
@@ -115,6 +118,12 @@ function pose(dt) {
   p.rz = Math.sin(clock * 0.39) * 0.006 * idle - side * 0.03; p.z = side * 0.22 - come * 0.7 * idle; p.y = Math.sin(clock * 0.8) * 0.004 * idle - come * 0.1 * idle; p.x = 0;
   stage.tilt = [p.rx, p.ry - T.a];
 }
+const S = { a: 0, v: 0 }; // кисточка отстаёт от поворота и успокаивается
+function sway(dt) {
+  const to = Math.max(-0.7, Math.min(0.7, -T.v * 0.16)) + (calm ? 0 : Math.sin(clock * 0.9) * 0.018);
+  for (let i = 0; i < 2; i++) { S.v += ((to - S.a) * 46 - S.v * 3.1) * dt / 2; S.a += S.v * dt / 2; }
+  if (stage.M[10] < 0.2) back.style.setProperty('--sway', `${(S.a * 57.3).toFixed(2)}deg`);
+}
 function placeBack() {
   const on = stage.M[10] < 0.2; back.classList.toggle('on', on);
   back.classList.toggle('live', !front() && Math.abs(T.a - T.n * Math.PI) < 0.3);
@@ -127,7 +136,7 @@ function loop(now) {
   const raw = (now - last) / 1000 || 0, dt = Math.min(0.05, raw); last = now;
   // слабый телефон: рисуем в меньшем разрешении, но плавно
   if (raw < 0.3 && clock > 1) { spent += raw; if (++frames === 45) { if (spent / 45 > 0.0235 && stage.quality > 0.45) { stage.quality *= 0.78; layout(); } frames = 0; spent = 0; } }
-  pose(dt); stage.matrix(); stage.time += dt; stage.fire.step(dt, stage.time); story(dt); treeLight(dt); stage.render(); placeBack();
+  pose(dt); stage.matrix(); stage.time += dt; stage.fire.step(dt, stage.time); story(dt); treeLight(dt); sway(dt); stage.render(); placeBack();
   requestAnimationFrame(loop);
 }
 

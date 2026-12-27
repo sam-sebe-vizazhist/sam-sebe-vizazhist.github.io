@@ -1,5 +1,5 @@
 // Салют, бенгальские огни, искры от огонька на ёлочке.
-import { SEG } from './shaders.js?v=4';
+import { SEG } from './shaders.js?v=5';
 
 const N = 150, MAXS = 1500, MAXG = 90, rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
 const GOLD = [1, 0.45, 0.14], ROSE = [1, 0.34, 0.25], RUBY = [1, 0.055, 0.085], WARM = [1, 0.70, 0.42], BLUSH = [1, 0.42, 0.42];

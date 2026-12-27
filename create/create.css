@@ -17,17 +17,22 @@ button.text { background: none; color: inherit; padding: 0; min-height: 44px; te
 #status { margin: 14px 0 0; min-height: 1.5em; }
 
 /* открытка-форма: тот же оборот, что увидит человек, только с полями */
-#card { --cw: min(100%, 400px); flex: 0 1 400px; background: linear-gradient(170deg, #f6ebe4, #ecdcd2); box-shadow: 0 20px 44px -12px #000a; }
-#card input, #card textarea { font: inherit; font-size: max(16px, 1em); color: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; width: 100%; outline: 0; resize: none; text-align: inherit; }
-#card ::placeholder { color: var(--wine); opacity: .45; font-weight: 420; }
-#card dd { flex: 1; }
-#card dd input { display: block; height: 1.3em; }
-#card .row:focus-within { border-color: var(--wine); box-shadow: 0 1px 0 var(--wine); }
-#card .msg textarea { display: block; line-height: 1.24; overflow: hidden; border-bottom: 1px solid #5b10234d; }
-#card .msg:focus-within textarea { border-color: var(--wine); }
-#card .num { display: flex; align-items: baseline; gap: .25em; font-size: 16px; }
-#card .num input { width: 3em; border-bottom: 1px dashed #5b102380; }
-#card .until { position: relative; border-bottom: 1px dashed #5b102380; width: max-content; margin-left: auto; }
+#card { --cw: min(100%, 400px); flex: 0 1 400px; background: #ece5d6 url(../assets/paper.webp) center / 260px; box-shadow: 0 20px 44px -12px #000a; }
+#card h2 { margin-top: 8cqw; }
+#card .hang { display: none; }
+#card input, #card textarea { font: inherit; font-size: max(16px, 1em); letter-spacing: 0; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; width: 100%; outline: 0; resize: none; text-align: center; display: block; }
+#card ::placeholder { color: var(--wine); opacity: .5; font-weight: 460; }
+#card b input { height: 1.45em; }
+#card .what b, #card .from b, #card .msg textarea { border-bottom: 1px dashed #7a1a2280; }
+#card .what, #card .from { width: 78cqw; }
+#card .what.sum b { font-size: 6.3cqw; }
+#card .msg { width: 78cqw; }
+#card .msg textarea { line-height: 1.26; overflow: hidden; }
+#card .to:focus-within { box-shadow: 0 1px 0 var(--wine); }
+#card .what b:focus-within, #card .from b:focus-within, #card .msg:focus-within textarea { border-bottom-style: solid; border-color: var(--wine); }
+#card .num { display: flex; align-items: baseline; gap: .2em; font-size: 16px; bottom: 8.6cqw; }
+#card .num input { width: 2.6em; border-bottom: 1px dashed #7a1a2280; }
+#card .until { position: relative; border-bottom: 1px dashed #7a1a2280; width: max-content; margin: auto; }
 #card .until input { position: absolute; inset: -10px 0; height: calc(100% + 20px); opacity: 0; cursor: pointer; }
 #card .until:focus-within { outline: 2px solid var(--wine); outline-offset: 3px; }
 

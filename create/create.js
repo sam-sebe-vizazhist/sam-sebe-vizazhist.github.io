@@ -1,7 +1,7 @@
-import cfg from '../js/config.js?v=4';
-import { longDate } from '../js/code.js?v=4';
-import { toQuery } from '../js/link.js?v=4';
-import { mountCard, readWhat, fitCard } from '../js/card.js?v=4';
+import cfg from '../js/config.js?v=5';
+import { longDate } from '../js/code.js?v=5';
+import { toQuery } from '../js/link.js?v=5';
+import { mountCard, readWhat, fitCard } from '../js/card.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'sam-sebe-vizazhist';
@@ -24,10 +24,13 @@ place('what', 'input', { maxLength: 60, placeholder: cfg.what });
 place('from', 'input', { maxLength: 40, placeholder: 'Имя дарителя' });
 place('msg', 'textarea', { maxLength: 120, rows: 2, placeholder: 'Пожелание от дарителя' });
 card.querySelectorAll('footer a').forEach((a) => a.removeAttribute('href'));
-const label = card.querySelector('[data-label]'), relabel = () => { label.textContent = readWhat(f.what.value, cfg).label; };
+const label = card.querySelector('[data-label]'), relabel = () => { const w = readWhat(f.what.value, cfg); label.textContent = w.label; };
 f.what.addEventListener('input', relabel);
 const grow = () => { f.msg.style.height = 'auto'; f.msg.style.height = `${f.msg.scrollHeight}px`; fitCard(card); };
 f.msg.addEventListener('input', grow);
+// длинное имя пишется мельче, чтобы было видно целиком
+const slim = () => { for (const [k, n] of [['to', 14], ['what', 23], ['from', 23]]) f[k].style.fontSize = `max(16px, ${Math.min(1, n / Math.max(1, f[k].value.length)).toFixed(3)}em)`; };
+for (const k of ['to', 'what', 'from']) f[k].addEventListener('input', slim);
 const until = card.querySelector('.until'), shown = card.querySelector('[data-f=until]');
 f.until = Object.assign(document.createElement('input'), { type: 'date', id: 'f-until' });
 until.append(f.until);
@@ -45,7 +48,7 @@ const nextNum = () => String(Math.max(0, ...items.map((i) => parseInt(i.num, 10)
 function fill(d) {
   for (const k of Object.keys(f)) f[k].value = d[k] || '';
   shown.textContent = longDate(f.until.value) || 'выберите дату';
-  relabel(); grow();
+  relabel(); slim(); grow();
 }
 const read = () => { const d = Object.fromEntries(Object.entries(f).map(([k, el]) => [k, el.value.replace(/\s+/g, ' ').trim()])); d.what = readWhat(d.what, cfg).code; return d; };
 const link = (d) => `${new URL('../', location.href).href}${toQuery(d)}`;
