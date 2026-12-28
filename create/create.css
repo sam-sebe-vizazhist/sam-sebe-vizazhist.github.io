@@ -23,16 +23,18 @@ button.text { background: none; color: inherit; padding: 0; min-height: 44px; te
 #card input, #card textarea { font: inherit; font-size: max(16px, 1em); letter-spacing: 0; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; width: 100%; outline: 0; resize: none; text-align: center; display: block; }
 #card ::placeholder { color: var(--wine); opacity: .5; font-weight: 460; }
 #card b input { height: 1.45em; }
-#card .what b, #card .from b, #card .msg textarea { border-bottom: 1px dashed #7a1a2280; }
-#card .what, #card .from { width: 78cqw; }
+#card .what b, #card .msg textarea { border-bottom: 1px dashed #7a1a2280; }
+#card .what { width: 80cqw; }
+#card .line::after { display: none; }
 #card .what.sum b { font-size: 6.3cqw; }
-#card .msg { width: 78cqw; }
+#card .msg { width: 80cqw; }
 #card .msg textarea { line-height: 1.26; overflow: hidden; }
-#card .to:focus-within { box-shadow: 0 1px 0 var(--wine); }
-#card .what b:focus-within, #card .from b:focus-within, #card .msg:focus-within textarea { border-bottom-style: solid; border-color: var(--wine); }
+#card .line:focus-within { box-shadow: 0 1px 0 var(--wine); }
+#card .what b:focus-within, #card .msg:focus-within textarea { border-bottom-style: solid; border-color: var(--wine); }
 #card .num { display: flex; align-items: baseline; gap: .2em; font-size: 16px; bottom: 8.6cqw; }
 #card .num input { width: 2.6em; border-bottom: 1px dashed #7a1a2280; }
-#card .until { position: relative; border-bottom: 1px dashed #7a1a2280; width: max-content; margin: auto; }
+#card .until { position: relative; display: inline-block; white-space: nowrap; }
+#card .until [data-f] { border-bottom: 1px dashed #7a1a2280; }
 #card .until input { position: absolute; inset: -10px 0; height: calc(100% + 20px); opacity: 0; cursor: pointer; }
 #card .until:focus-within { outline: 2px solid var(--wine); outline-offset: 3px; }
 

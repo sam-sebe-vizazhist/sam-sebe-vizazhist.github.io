@@ -1,6 +1,6 @@
 // Короткая ссылка: ?XXXXXXXXXXX. На букву уходит 6 бит, на дату 11, на номер 10.
 // Если что-то не помещается в эту схему (латиница, эмодзи), берётся прежний формат ?c=…
-import { encode, fromUrl as fromLong } from './code.js?v=5';
+import { encode, fromUrl as fromLong } from './code.js?v=6';
 
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const SHIFT = '\u0001';

@@ -16,8 +16,9 @@ body { background: #0b0407; color: #f6e4dc; font: 17px/1.4 'Playfair', 'Times Ne
 /* если телефон не умеет рисовать сцену, показываем открытку картинкой и так же переворачиваем */
 .flat body { background: radial-gradient(circle at 50% 30%, #3a0d1b, #0b0407 75%); }
 .flat #sky { display: none; }
-.flat #card { background: url(../assets/front.jpg?v=5) center / cover; box-shadow: 0 20px 50px #000a; transition: transform .7s; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: perspective(1200px) rotateY(0); }
+.flat #card { background: url(../assets/front.jpg?v=6) center / cover; box-shadow: 0 20px 50px #000a; transition: transform .7s; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: perspective(1200px) rotateY(0); }
 .flat #back { background: var(--paper) url(../assets/paper.webp) center / 260px; box-shadow: 0 20px 50px #000a; visibility: visible; transition: transform .7s; transform: perspective(1200px) rotateY(-180deg); }
 .flat.turned #card { transform: perspective(1200px) rotateY(180deg); }
 .flat.turned #back { transform: perspective(1200px) rotateY(0); }
+.flat.turned #back a { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .flat #card, .flat #back, #hint { transition: none; } }

@@ -1,7 +1,7 @@
-import cfg from '../js/config.js?v=5';
-import { longDate } from '../js/code.js?v=5';
-import { toQuery } from '../js/link.js?v=5';
-import { mountCard, readWhat, fitCard } from '../js/card.js?v=5';
+import cfg from '../js/config.js?v=6';
+import { longDate } from '../js/code.js?v=6';
+import { toQuery } from '../js/link.js?v=6';
+import { mountCard, readWhat, fitCard } from '../js/card.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'sam-sebe-vizazhist';
@@ -29,7 +29,7 @@ f.what.addEventListener('input', relabel);
 const grow = () => { f.msg.style.height = 'auto'; f.msg.style.height = `${f.msg.scrollHeight}px`; fitCard(card); };
 f.msg.addEventListener('input', grow);
 // длинное имя пишется мельче, чтобы было видно целиком
-const slim = () => { for (const [k, n] of [['to', 14], ['what', 23], ['from', 23]]) f[k].style.fontSize = `max(16px, ${Math.min(1, n / Math.max(1, f[k].value.length)).toFixed(3)}em)`; };
+const slim = () => { for (const [k, n] of [['to', 17], ['what', 23], ['from', 17]]) f[k].style.fontSize = `max(16px, ${Math.min(1, n / Math.max(1, f[k].value.length)).toFixed(3)}em)`; };
 for (const k of ['to', 'what', 'from']) f[k].addEventListener('input', slim);
 const until = card.querySelector('.until'), shown = card.querySelector('[data-f=until]');
 f.until = Object.assign(document.createElement('input'), { type: 'date', id: 'f-until' });

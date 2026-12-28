@@ -1,9 +1,9 @@
-import cfg from './config.js?v=5';
-import { fromUrl } from './link.js?v=5';
-import { mountCard, fillCard, fitCard } from './card.js?v=5';
-import { Stage, treePoint, STAR } from './stage.js?v=5';
-import { paintFront } from './front.js?v=5';
-import { CH, THICK } from './shaders.js?v=5';
+import cfg from './config.js?v=6';
+import { fromUrl } from './link.js?v=6';
+import { mountCard, fillCard, fitCard } from './card.js?v=6';
+import { Stage, treePoint, STAR } from './stage.js?v=6';
+import { paintFront } from './front.js?v=6';
+import { CH, THICK } from './shaders.js?v=6';
 
 const $ = (id) => document.getElementById(id), root = document.documentElement;
 const data = fromUrl(location.search), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

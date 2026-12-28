@@ -10,20 +10,21 @@
 .back .caps { display: block; text-transform: uppercase; font-size: calc(3.9cqw * var(--k, 1)); line-height: 1.3; letter-spacing: .045em; }
 .back h2 .caps { font-size: 4.2cqw; }
 .back .low { font-size: calc(4.1cqw * var(--k, 1)); line-height: 1.2; }
-.back .word { display: block; width: 77cqw; height: auto; margin: -.6cqw 0 0 -1cqw; fill: currentColor; stroke: currentColor; stroke-width: 3.5; overflow: visible; }
+.back .word { display: block; width: 84cqw; height: auto; margin: -1.4cqw 0 0 1cqw; fill: currentColor; stroke: currentColor; stroke-width: 3.5; overflow: visible; }
 .back b { display: block; font-weight: 520; line-height: 1.15; overflow-wrap: anywhere; }
 .back .what { width: 82cqw; margin-top: calc(1.8cqw * var(--k, 1)); }
 .back .what b { font-size: calc(6.3cqw * var(--k, 1) * var(--s, 1)); margin-top: .5cqw; }
 .back .what.sum b { font-size: calc(8.8cqw * var(--k, 1)); }
-.back .to { width: 78cqw; position: relative; border-bottom: 1px solid; padding: 0 11cqw calc(.9cqw * var(--k, 1)); }
-.back .to .low { position: absolute; left: 0; bottom: 1.1cqw; }
-.back .to b { font-size: calc(6.3cqw * var(--k, 1) * var(--s, 1)); }
-.back .until { display: block; }
+.back .terms { font-size: calc(3.5cqw * var(--k, 1)); line-height: 1.3; margin-top: calc(1cqw * var(--k, 1)); }
+/* «Кому:» и «От кого:»: подпись слева, имя посередине открытки; длинное имя занимает место справа */
+.back .line { width: 80cqw; display: flex; align-items: baseline; column-gap: 2cqw; border-bottom: 1px solid; padding-bottom: calc(.9cqw * var(--k, 1)); }
+.back .line .low { flex: none; width: 16.5cqw; text-align: left; white-space: nowrap; }
+.back .line b { flex: 1 1 auto; font-size: calc(6.3cqw * var(--k, 1) * var(--s, 1)); }
+.back .line::after { content: ''; flex: 0 99999 16.5cqw; }
+.back .from { margin-top: calc(1.6cqw * var(--k, 1)); }
 .back .msg { width: 80cqw; font-size: calc(4.6cqw * var(--k, 1)); line-height: 1.26; overflow-wrap: anywhere; text-wrap: balance; }
-.back .from { width: 80cqw; margin-bottom: 0; }
-.back .from b { font-size: calc(6.3cqw * var(--k, 1) * var(--s, 1)); }
-.back .heart { width: 5.4cqw; fill: currentColor; margin-top: 1.6cqw; }
-.back footer { width: 100%; padding: 0 7cqw; margin: auto 0 5.4cqw; display: grid; position: relative; grid-template-columns: 1fr 1fr; justify-items: center; }
+.back .heart { width: 5.4cqw; fill: currentColor; margin-top: 0; }
+.back footer { width: 100%; padding: 0 8cqw; margin: auto 0 2.6cqw; display: grid; position: relative; grid-template-columns: auto auto; justify-content: space-between; }
 .back footer p { grid-column: 1 / 3; margin: 0; }
 .back footer .caps { font-size: 3.4cqw; }
 .back footer .num { position: absolute; left: 50%; bottom: 9.4cqw; transform: translateX(-50%); font-size: 3.8cqw; line-height: 1; white-space: nowrap; }
